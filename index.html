@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mudra Pandya</title>
-<meta name="description" content="Mudra Pandya, M.S. Information Systems, Northeastern University. Research interests in accessibility and inclusive design, digital equity and information access, and the evaluation of deployed information systems.">
+<meta name="description" content="Mudra Pandya, M.S. Information Systems, Northeastern University. Research interests in accessibility beyond compliance, access to public information, affordable connectivity, and how people ask AI assistants for help.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -79,6 +79,9 @@
         font-size: 0.72rem;
         letter-spacing: 0.03em;
         color: var(--ink-soft);
+        display: flex;
+        flex-wrap: wrap;
+        row-gap: 2px;
     }
     .nav-links a { color: var(--ink-soft); margin-right: 4px; }
     .nav-links span.sep { margin: 0 8px; color: var(--rule); }
@@ -152,6 +155,30 @@
         color: var(--ink);
         line-height: 1.6;
     }
+    .rq p.rq-title {
+        font-family: var(--serif);
+        font-weight: 500;
+        font-size: 1.02rem;
+        margin-bottom: 2px;
+    }
+    .rq p.rq-related {
+        font-family: var(--mono);
+        font-size: 0.7rem;
+        color: var(--ink-faint);
+        margin-top: 4px;
+    }
+    .rq p.rq-related a { color: var(--accent); }
+    .rq-thread {
+        font-size: 0.9rem;
+        color: var(--ink-soft);
+        line-height: 1.7;
+        margin-top: 18px;
+        padding-left: 16px;
+        border-left: 2px solid var(--accent);
+    }
+
+    html { scroll-behavior: smooth; }
+    .project { scroll-margin-top: 24px; }
 
     /* ---------- Experience / Education / Service ---------- */
     .entry {
@@ -272,6 +299,33 @@
         margin-top: 6px;
     }
     .fig-cap b { font-style: normal; }
+    body { counter-reset: fig; }
+    .fig { counter-increment: fig; }
+    .fig-num::before { content: "Fig. " counter(fig) "."; }
+    .wakeit-figs { margin-bottom: 14px; }
+    .wakeit-figs a { display: block; border-bottom: none; }
+    .wakeit-figs .fig img, .wakeit-figs .fig-grid .fig img { max-height: none; width: 100%; height: auto; }
+
+    /* ---------- Recent ---------- */
+    .news { list-style: none; margin-top: 4px; }
+    .news li {
+        display: grid;
+        grid-template-columns: 108px 1fr;
+        gap: 18px;
+        font-size: 0.86rem;
+        color: var(--ink);
+        margin-bottom: 8px;
+        line-height: 1.55;
+    }
+    .news .when {
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        color: var(--ink-faint);
+        padding-top: 2px;
+    }
+    @media (max-width: 560px) {
+        .news li { grid-template-columns: 1fr; gap: 0; }
+    }
 
     .fig-grid {
         display: grid;
@@ -331,10 +385,14 @@
     }
 
     @media (max-width: 560px) {
+        body { padding: 32px 16px 56px; }
         .header { flex-direction: column; align-items: flex-start; }
+        .header-content { width: 100%; min-width: 0; }
+        .tag { white-space: normal; }
     }
 
     @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
         .profile-img, .interests-grid img { transition: none; }
     }
 </style>
@@ -347,14 +405,14 @@
             <h1>Mudra Pandya</h1>
             <p class="affil">M.S. Information Systems, Northeastern University, Toronto</p>
             <nav class="nav-links">
-                <a href="#research">Research</a><span class="sep">·</span><a href="#experience">Experience</a><span class="sep">·</span><a href="#education">Education</a><span class="sep">·</span><a href="#projects">Projects</a><span class="sep">·</span><a href="#service">Service</a><span class="sep">·</span><a href="./Mudra Pandya PhD CV.pdf" target="_blank">CV</a><span class="sep">·</span><a href="https://www.linkedin.com/in/mudra-p-0739641a0/" target="_blank">LinkedIn</a>
+                <a href="#research">Research</a><span class="sep">·</span><a href="#projects">Projects</a><span class="sep">·</span><a href="#experience">Experience</a><span class="sep">·</span><a href="#education">Education</a><span class="sep">·</span><a href="#service">Service</a><span class="sep">·</span><a href="./Mudra Pandya PhD CV.pdf" target="_blank">CV</a><span class="sep">·</span><a href="https://www.linkedin.com/in/mudra-p-0739641a0/" target="_blank">LinkedIn</a>
             </nav>
             <div class="tag-row">
                 <span class="tag">Human-Computer Interaction</span>
                 <span class="tag">Accessibility &amp; Inclusive Design</span>
                 <span class="tag">Digital Equity &amp; Information Access</span>
-                <span class="tag">Responsible AI</span>
-                <span class="tag">Data Engineering</span>
+                <span class="tag">Human–AI Interaction</span>
+                <span class="tag">Information Behaviour</span>
             </div>
         </div>
     </header>
@@ -362,26 +420,252 @@
     <hr class="top-rule">
 
     <div class="bio">
-        <p>I am a Master's student in Information Systems at Northeastern University in Toronto, preparing for doctoral research on whether information systems actually serve the people who rely on them, and who they quietly leave behind.</p>
+        <p>I study how automated measurement can hide people's real experiences of access. A public web page can pass an accessibility check, and an AI tool can answer a question about a public service with confidence, while the disabled, older and multilingual people who depend on that information still leave without a usable answer. I am completing an M.S. in Information Systems at Northeastern University and preparing for doctoral research on that gap.</p>
 
-        <p>My path runs through practice: user research for India's National Pension System with older users in mind, accessibility work on Canadian government websites, automation for a community non-profit, and IT work supporting a mixed workforce, including non-desk staff. Across all of it, I keep returning to the same gap: between a system that works on paper and one that works for the person in front of it.</p>
+        <p>I bring six years of industry work in data, systems analysis and user research. At <b>Castrol – Wakefield Canada</b>, I am the IT team: when a laptop fails, the request comes to me. I led the development of <a href="#wakeit">WakeIT</a>, an IT help assistant in Microsoft Teams that launched to employees in December 2026. Before that, I did user research for India's National Pension System with older users in mind, audited Canadian government websites for accessibility, and helped automate payment verification for a community non-profit. Across all of it, I keep returning to the same gap: between a system that works on paper and one that works for the person in front of it.</p>
     </div>
+
+    <section class="section" style="margin-top: 28px;">
+        <div class="section-label">Recent</div>
+        <ul class="news">
+            <li><span class="when">Jan 2027</span><span>Starting as System Operations Analyst at Castrol – Wakefield Canada, after my co-op was extended, and as a Graduate Student Ambassador at Northeastern University.</span></li>
+            <li><span class="when">Dec 2026</span><span><a href="#wakeit">WakeIT</a>, the IT help assistant I led, launched to employees at Castrol – Wakefield Canada.</span></li>
+            <li><span class="when">Nov 2026</span><span>Submitted information-retrieval reproduction logs to the open-source <a href="https://github.com/castorini/anserini/pull/3563" target="_blank">Anserini</a> and <a href="https://github.com/castorini/pyserini/pull/2807" target="_blank">Pyserini</a> toolkits.</span></li>
+        </ul>
+    </section>
 
     <section id="research" class="section">
         <div class="section-label">Research Interests</div>
         <div class="research-questions">
             <div class="rq">
                 <span class="rq-mark">—</span>
-                <p>When a system passes an accessibility check, what does it still miss about whether people can actually use it?</p>
+                <div>
+                    <p class="rq-title">Accessibility beyond the score</p>
+                    <p>What do automated accessibility checks leave out about whether a public page can actually be used, and can audits that pair automated checks with disabled and older people's own judgments close that gap?</p>
+                    <p class="rq-related">Related: <a href="#wcag">Accessibility audit</a> · <a href="#nps">National Pension System</a> · <a href="#wecare">WeCare</a></p>
+                </div>
             </div>
             <div class="rq">
                 <span class="rq-mark">—</span>
-                <p>Who gets reliable access to public information and services online, and who is left to work around the gaps?</p>
+                <div>
+                    <p class="rq-title">Public information, by website and by AI</p>
+                    <p>Residents now reach public information two ways: the website, and the AI tools that summarize it. When the public record is incomplete or hard to use, do those gaps travel into AI answers, and do they fail differently in English, Hindi or Gujarati?</p>
+                    <p class="rq-related">Related: <a href="#wcag">Accessibility audit</a> · <a href="#bicycle">Toronto open-data pipeline</a></p>
+                </div>
             </div>
             <div class="rq">
                 <span class="rq-mark">—</span>
-                <p>How should we evaluate AI and information systems after deployment: by who they reach and who they miss, not just by how they perform on average?</p>
+                <div>
+                    <p class="rq-title">The hidden costs of connectivity</p>
+                    <p>Can public traces of everyday strain, such as service enquiries, complaints and cancellations, show where broadband costs land on households? And when providers answer those enquiries with AI chatbots, does a person get an answer, get redirected, or give up?</p>
+                </div>
             </div>
+            <div class="rq">
+                <span class="rq-mark">—</span>
+                <div>
+                    <p class="rq-title">Asking in public, asking in private</p>
+                    <p>When employees can ask for help in a shared channel or in private, does that visibility change whether they use an AI assistant at all, and what they are willing to ask?</p>
+                    <p class="rq-related">Related: <a href="#wakeit">WakeIT</a></p>
+                </div>
+            </div>
+        </div>
+        <p class="rq-thread">One line runs through all four: a log records who asks, never who doesn't. I want to build evaluation methods that start from what people actually receive, not from what a score reports.</p>
+    </section>
+
+    <section id="projects" class="section">
+        <div class="section-label">Research &amp; Projects</div>
+
+        <div class="project" id="wcag">
+            <div class="project-meta">Accessibility · Research Paper</div>
+            <h3>What the Checkbox Can't See: Automated Auditing and the Limits of Accessibility Compliance on Canadian Government Websites</h3>
+            <p class="project-description"><b>Question —</b> Government websites are measured against WCAG 2.1, often with automated checkers. When a page scores well, does that mean people can actually use it?</p>
+            <p class="project-description"><b>Approach —</b> Audited 21 pages across six Canadian government websites against WCAG 2.1, then compared the automated compliance scores with what the pages actually offer someone using a keyboard or a screen reader. Written for a graduate course at Northeastern and revised as my writing sample.</p>
+            <div class="project-results">
+                <p>Findings</p>
+                <ul>
+                    <li>An average automated score of 97.4% across the pages audited</li>
+                    <li>Yet only 28.6% of pages offered a skip link to bypass repeated navigation</li>
+                    <li>45 of 116 images had empty alt text, which an automated check accepts whether or not the image carries meaning</li>
+                </ul>
+            </div>
+            <p class="project-relevance"><b>Relevance —</b> The score and the experience pointed in different directions, and that taught me to question my own instruments. This is the gap I want to study: what automated measurement misses about whether people can use public information online.</p>
+        </div>
+
+        <div class="project" id="wakeit">
+            <div class="project-meta">Human–AI Interaction · Workplace Deployment · Castrol – Wakefield Canada</div>
+            <h3>WakeIT: An IT Help Assistant in Microsoft Teams</h3>
+            <p class="project-description"><b>Challenge —</b> Employees at Castrol – Wakefield Canada needed one easy place to get IT help. The core design question was where they would ask: in a shared channel that everyone can see, or in private.</p>
+            <p class="project-description"><b>My role —</b> Led development of the assistant and the knowledge base behind it, built inside Microsoft Teams, where employees already work. Designed its launch identity, the WAKEiT robot emblem with the line “Wake IT happen”, and the launch merchandise, within Castrol and Wakefield brand standards.</p>
+            <p class="project-description"><b>What I noticed —</b> Leading the rollout, I saw that not everyone could tell when an assistant was confidently wrong, and that its logs record who asks, never who doesn't.</p>
+            <div class="wakeit-figs">
+                <div class="fig">
+                    <a href="wakeit_chat.png" target="_blank"><img src="wakeit_chat.png" alt="WakeIT in Microsoft Teams: pinned in the app bar, its own chat, and thumbs up or down on every answer" loading="lazy"></a>
+                    <div class="fig-cap"><b class="fig-num"></b> WakeIT inside Microsoft Teams: in the app bar, in its own chat, with feedback on every answer.</div>
+                </div>
+                <div class="fig-grid">
+                    <div class="fig">
+                        <a href="wakeit_identity.png" target="_blank"><img src="wakeit_identity.png" alt="WakeIT identity: primary lockup, emblem, badge, horizontal lockup, colours and Poppins type" loading="lazy"></a>
+                        <div class="fig-cap"><b class="fig-num"></b> The WakeIT identity I designed for the launch.</div>
+                    </div>
+                    <div class="fig">
+                        <a href="wakeit_merch.jpg" target="_blank"><img src="wakeit_merch.jpg" alt="WakeIT merchandise mockups: hoodie sleeve emblem, T-shirt chest lockup and mascot back print" loading="lazy"></a>
+                        <div class="fig-cap"><b class="fig-num"></b> Merchandise mockups I designed, adding WakeIT beside the existing Wakefield Castrol prints.</div>
+                    </div>
+                </div>
+            </div>
+            <div class="project-results">
+                <p>Outcomes</p>
+                <ul>
+                    <li>Launched to about 50 employees in December 2026</li>
+                    <li>IT answers inside Teams, backed by a knowledge base of common IT questions</li>
+                    <li>A new WakeIT helpdesk address, plus a launch identity and merchandise designs</li>
+                </ul>
+            </div>
+            <p class="project-relevance"><b>Relevance —</b> Whether people ask in public or in private may shape what they ask, and whether they ask at all. WakeIT is where my research question on the visibility of help-seeking comes from.</p>
+        </div>
+
+        <div class="project" id="nps">
+            <div class="project-meta">Human-Computer Interaction</div>
+            <h3>National Pension System: Accessible Design for Older Users</h3>
+            <div class="project-links">
+                <a href="User%20Manual%20for%20online%20registration%20under%20NPS%20through%20GIL_English.pdf">User Manual</a>
+            </div>
+            <p class="project-description"><b>Challenge —</b> Older users navigating complex pension rules through a government registration system.</p>
+            <p class="project-description"><b>Approach —</b> User research, use-case design and a registration user manual written for older users.</p>
+            <div class="fig">
+                <img src="nps_interface.png" alt="NPS registration interface">
+                <div class="fig-cap"><b class="fig-num"></b> Registration interface designed for older users.</div>
+            </div>
+            <div class="project-results">
+                <p>Outcomes</p>
+                <ul>
+                    <li>A step-by-step registration manual for older users</li>
+                    <li>Interface and use-case designs built around how older people actually register</li>
+                    <li>Clear documentation for complex regulatory processes</li>
+                </ul>
+            </div>
+            <p class="project-relevance"><b>Relevance —</b> Accessibility in public infrastructure, not just in a single app.</p>
+        </div>
+
+        <div class="project" id="cfso">
+            <div class="project-meta">Automation · Community Non-profit</div>
+            <h3>Payment Verification Automation: Community Family Services of Ontario</h3>
+            <p class="project-description"><b>Challenge —</b> Registrations and payments lived on two disconnected platforms, so staff matched them by hand and client confirmations took two to three days.</p>
+            <p class="project-description"><b>Approach —</b> A team project at Northeastern: a Python pipeline (Flask, IMAP, regex parsing) that reads payment emails automatically, plus a reconciliation dashboard where a person reviews the edge cases.</p>
+            <div class="project-results">
+                <p>Outcomes</p>
+                <ul>
+                    <li>About 90% of payments now process automatically</li>
+                    <li>Confirmations go out in real time instead of days later</li>
+                    <li>Roughly 18 staff hours saved each week, at no added operating cost</li>
+                </ul>
+            </div>
+            <p class="project-relevance"><b>Relevance —</b> The cases automation can't handle, such as name mismatches and odd amounts, are exactly the people a system can miss. Designing for them is part of the work.</p>
+        </div>
+
+        <div class="project" id="wecare">
+            <div class="project-meta">Human-Computer Interaction</div>
+            <h3>WeCare: Elderly Care Mobile Application</h3>
+            <div class="project-links">
+                <a href="https://github.com/SpideyP00L/Flutter_Final_Project_WeCare">GitHub</a><a href="FinalUI:UX.pdf">Design Process</a>
+            </div>
+            <p class="project-description"><b>Challenge —</b> Designing mobile interfaces for elderly care that address complex caregiver workflows in skilled nursing facilities while prioritizing accessibility.</p>
+            <p class="project-description"><b>Approach —</b> Flutter-based application built with empathy mapping, persona development, and iterative usability testing for caregiver task management.</p>
+            <div class="fig">
+                <img src="wecare.png" alt="WeCare mobile application">
+                <div class="fig-cap"><b class="fig-num"></b> Caregiver task-prioritization interface.</div>
+            </div>
+            <div class="project-results">
+                <p>Outcomes</p>
+                <ul>
+                    <li>Accessibility-focused interfaces for elderly care contexts</li>
+                    <li>Human-centered design methodology applied from research through implementation</li>
+                    <li>Task-prioritization system addressing real caregiver workflow challenges</li>
+                </ul>
+            </div>
+            <p class="project-relevance"><b>Relevance —</b> An early example of designing for older users and their caregivers, the population at the centre of my accessibility interests.</p>
+        </div>
+
+        <div class="project" id="bicycle">
+            <div class="project-meta">Data Management &amp; Engineering</div>
+            <h3>Toronto Bicycle Thefts: End-to-End Data Pipeline &amp; BI Dashboard</h3>
+            <div class="project-links">
+                <a href="https://github.com/CHAITANYAGANDI/toronto-bicycle-thefts-data-pipeline">GitHub</a><a href="Toronto_Bicycle_Thefts_Final_Report.pdf" target="_blank">Final Report</a>
+            </div>
+            <p class="project-description"><b>Challenge —</b> Ten years of open municipal crime data (39,000+ records) needed to move from raw CSV to a live, explorable analytics layer usable by non-technical stakeholders.</p>
+            <p class="project-description"><b>My role —</b> Led data modeling and SQL analysis on a 3-person team: designed the MySQL schema, wrote 15 analytical queries spanning temporal, geographic, attribute, and multi-dimensional analysis, and architected 6 pre-aggregated views plus a master table optimized for the BI layer. Teammates handled cloud infrastructure/ETL and the QuickSight dashboard build.</p>
+
+            <div class="fig">
+                <img src="dashboard_full_overview.png" alt="Dashboard overview">
+                <div class="fig-cap"><b class="fig-num"></b> Full dashboard: KPI cockpit, geographic map, trend line, weekly risk matrix, and brand targeting, unified through a single master table for cross-filtering.</div>
+            </div>
+
+            <div class="project-results">
+                <p>Outcomes</p>
+                <ul>
+                    <li>Schema and query design supporting sub-second dashboard performance across 39,000+ records</li>
+                    <li>Recovery rates under 2% in every police division; 53.85% of thefts concentrated at outdoor/street and apartment locations</li>
+                    <li>Master table architecture enabled global filtering without precomputing every possible aggregation</li>
+                </ul>
+            </div>
+
+            <div class="fig-grid">
+                <div class="fig">
+                    <img src="temporal_trend_analysis.png" alt="Theft trend over time">
+                    <div class="fig-cap"><b class="fig-num"></b> Ten-year trend: peak in 2018, sustained decline since.</div>
+                </div>
+                <div class="fig">
+                    <img src="geospatial_risk_map.png" alt="Geographic distribution of thefts">
+                    <div class="fig-cap"><b class="fig-num"></b> Spatial concentration across Toronto neighbourhoods.</div>
+                </div>
+                <div class="fig">
+                    <img src="behavioral_risk_heatmap.png" alt="Weekly risk heatmap">
+                    <div class="fig-cap"><b class="fig-num"></b> Day × time-of-day risk matrix.</div>
+                </div>
+                <div class="fig">
+                    <img src="top_targeted_brands.png" alt="Top targeted brands">
+                    <div class="fig-cap"><b class="fig-num"></b> Most frequently targeted bike brands.</div>
+                </div>
+            </div>
+
+            <div class="fig">
+                <img src="Toronto_Bicycle_Thefts_Data_Architecture.jpg" alt="Pipeline architecture">
+                <div class="fig-cap"><b class="fig-num"></b> Pipeline architecture: Kafka/EC2 ingestion, S3 data lake, RDS MySQL analytics layer, QuickSight visualization.</div>
+            </div>
+            <p class="project-relevance"><b>Relevance —</b> Public data only helps people if it can be explored by those who aren't data specialists; this project was about making that possible.</p>
+        </div>
+
+        <div class="project">
+            <div class="project-meta">Information Retrieval · Open Source</div>
+            <h3>Information Retrieval Reproductions</h3>
+            <div class="project-links">
+                <a href="https://github.com/castorini/anserini/pull/3563" target="_blank">Anserini PR</a><a href="https://github.com/castorini/pyserini/pull/2807" target="_blank">Pyserini PR</a>
+            </div>
+            <p class="project-description">Reproduced documented retrieval baselines and submitted reproduction logs to the open-source Anserini and Pyserini toolkits.</p>
+        </div>
+
+        <div class="project">
+            <div class="project-meta">Data Management &amp; HCI · Course Project</div>
+            <h3>BCMS: Human-Centered Airport Operations Database</h3>
+            <div class="project-links">
+                <a href="https://www.researchgate.net/publication/394541487_Human-Centered_Database_Design_for_Airport_Operations_A_Systems_Analysis_of_Baggage_and_Catering_Management">Technical Report</a><a href="Airport_Operations_Database_Design_Human_Centered_Systems_Analysis.pdf">Documentation</a>
+            </div>
+            <p class="project-description"><b>Challenge —</b> Airport operations with fragmented systems causing inefficiencies in baggage handling and catering services.</p>
+            <p class="project-description"><b>Approach —</b> Integrated relational database with 15+ entities, real-time tracking, and user-centered design for diverse stakeholders.</p>
+            <div class="fig">
+                <img src="airport.jpg" alt="BCMS database design">
+                <div class="fig-cap"><b class="fig-num"></b> Entity relationship structure for baggage and catering management.</div>
+            </div>
+        </div>
+
+        <div class="project">
+            <div class="project-meta">Full-Stack · Team Course Project</div>
+            <h3>FlowCart: Supporting Female Entrepreneurs</h3>
+            <div class="project-links">
+                <a href="https://github.com/yh0416/Final-Project-5100">GitHub</a>
+            </div>
+            <p class="project-description"><b>Challenge —</b> Delivery platform for female-driven small businesses addressing operational challenges.</p>
+            <p class="project-description"><b>Approach —</b> JavaFX and MySQL with role-based interfaces and real-time tracking.</p>
         </div>
     </section>
 
@@ -393,7 +677,7 @@
             <div>
                 <div class="entry-title">IT Data Co-op</div>
                 <div class="entry-org">Castrol – Wakefield Canada Inc.</div>
-                <div class="entry-desc">Built a Microsoft Teams IT help bot and knowledge base for a mixed workforce, including non-desk staff; built a Power BI dashboard on helpdesk requests to see where and how often staff needed support; Azure administration. Continuing as System Operations Analyst from January 2027.</div>
+                <div class="entry-desc">Technical lead on a company-wide AI assistant rollout. Led development of <a href="#wakeit">WakeIT</a>, an IT help assistant and knowledge base in Microsoft Teams, launched to employees in December 2026, and designed its launch identity and merchandise. Built a Power BI dashboard on helpdesk requests to see where and how often staff needed support; Azure administration. Co-op extended beyond its original term; continuing as System Operations Analyst from January 2027.</div>
             </div>
         </div>
 
@@ -433,7 +717,7 @@
             <div>
                 <div class="entry-title">M.S. Information Systems</div>
                 <div class="entry-org">Northeastern University, Toronto · GPA 3.81/4.0</div>
-                <div class="entry-desc">Data Science Engineering Methods; Program Structure &amp; Algorithms; Data Management &amp; Database Design; Designing Data Architecture for Business Intelligence.</div>
+                <div class="entry-desc">Advances in Data Science &amp; Architecture; Data Science Engineering Methods; Program Structure &amp; Algorithms; Data Management &amp; Database Design; Designing Data Architecture for Business Intelligence.</div>
             </div>
         </div>
 
@@ -453,154 +737,6 @@
                 <div class="entry-org">Gujarat University · First Class with Distinction · CGPA 7.92/10</div>
                 <div class="entry-desc">Computer science fundamentals, programming, database systems.</div>
             </div>
-        </div>
-    </section>
-
-    <section id="projects" class="section">
-        <div class="section-label">Research &amp; Projects</div>
-
-        <div class="project">
-            <div class="project-meta">Automation · Community Non-profit</div>
-            <h3>Payment Verification Automation: Community Family Services of Ontario</h3>
-            <p class="project-description"><b>Challenge —</b> Registrations and payments lived on two disconnected platforms, so staff matched them by hand and client confirmations took two to three days.</p>
-            <p class="project-description"><b>Approach —</b> A team project at Northeastern: a Python pipeline (Flask, IMAP, regex parsing) that reads payment emails automatically, plus a reconciliation dashboard where a person reviews the edge cases.</p>
-            <div class="project-results">
-                <p>Outcomes</p>
-                <ul>
-                    <li>About 90% of payments now process automatically</li>
-                    <li>Confirmations go out in real time instead of days later</li>
-                    <li>Roughly 18 staff hours saved each week, at no added operating cost</li>
-                </ul>
-            </div>
-            <p class="project-relevance"><b>Relevance —</b> The cases automation can't handle, such as name mismatches and odd amounts, are exactly the people a system can miss. Designing for them is part of the work.</p>
-        </div>
-
-        <div class="project">
-            <div class="project-meta">Human-Computer Interaction</div>
-            <h3>National Pension System: Accessible Design for Older Users</h3>
-            <div class="project-links">
-                <a href="User%20Manual%20for%20online%20registration%20under%20NPS%20through%20GIL_English.pdf">User Manual</a>
-            </div>
-            <p class="project-description"><b>Challenge —</b> Older users navigating complex pension rules through a government registration system.</p>
-            <p class="project-description"><b>Approach —</b> User research, use-case design and a registration user manual written for older users.</p>
-            <div class="fig">
-                <img src="nps_interface.png" alt="NPS registration interface">
-                <div class="fig-cap"><b>Fig. 1.</b> Registration interface designed for older users.</div>
-            </div>
-            <div class="project-results">
-                <p>Outcomes</p>
-                <ul>
-                    <li>A step-by-step registration manual for older users</li>
-                    <li>Interface and use-case designs built around how older people actually register</li>
-                    <li>Clear documentation for complex regulatory processes</li>
-                </ul>
-            </div>
-            <p class="project-relevance"><b>Relevance —</b> Accessibility in public infrastructure, not just in a single app.</p>
-        </div>
-
-        <div class="project">
-            <div class="project-meta">Human-Computer Interaction</div>
-            <h3>WeCare: Elderly Care Mobile Application</h3>
-            <div class="project-links">
-                <a href="https://github.com/SpideyP00L/Flutter_Final_Project_WeCare">GitHub</a><a href="FinalUI:UX.pdf">Design Process</a>
-            </div>
-            <p class="project-description"><b>Challenge —</b> Designing mobile interfaces for elderly care that address complex caregiver workflows in skilled nursing facilities while prioritizing accessibility.</p>
-            <p class="project-description"><b>Approach —</b> Flutter-based application built with empathy mapping, persona development, and iterative usability testing for caregiver task management.</p>
-            <div class="fig">
-                <img src="wecare.png" alt="WeCare mobile application">
-                <div class="fig-cap"><b>Fig. 2.</b> Caregiver task-prioritization interface.</div>
-            </div>
-            <div class="project-results">
-                <p>Outcomes</p>
-                <ul>
-                    <li>Accessibility-focused interfaces for elderly care contexts</li>
-                    <li>Human-centered design methodology applied from research through implementation</li>
-                    <li>Task-prioritization system addressing real caregiver workflow challenges</li>
-                </ul>
-            </div>
-            <p class="project-relevance"><b>Relevance —</b> An early example of designing for older users and their caregivers, the population at the centre of my accessibility interests.</p>
-        </div>
-
-        <div class="project">
-            <div class="project-meta">Data Management &amp; Engineering</div>
-            <h3>Toronto Bicycle Thefts: End-to-End Data Pipeline &amp; BI Dashboard</h3>
-            <div class="project-links">
-                <a href="https://github.com/CHAITANYAGANDI/toronto-bicycle-thefts-data-pipeline">GitHub</a><a href="Toronto_Bicycle_Thefts_Final_Report.pdf" target="_blank">Final Report</a>
-            </div>
-            <p class="project-description"><b>Challenge —</b> Ten years of open municipal crime data (39,000+ records) needed to move from raw CSV to a live, explorable analytics layer usable by non-technical stakeholders.</p>
-            <p class="project-description"><b>My role —</b> Led data modeling and SQL analysis on a 3-person team: designed the MySQL schema, wrote 15 analytical queries spanning temporal, geographic, attribute, and multi-dimensional analysis, and architected 6 pre-aggregated views plus a master table optimized for the BI layer. Teammates handled cloud infrastructure/ETL and the QuickSight dashboard build.</p>
-
-            <div class="fig">
-                <img src="dashboard_full_overview.png" alt="Dashboard overview">
-                <div class="fig-cap"><b>Fig. 3.</b> Full dashboard: KPI cockpit, geographic map, trend line, weekly risk matrix, and brand targeting, unified through a single master table for cross-filtering.</div>
-            </div>
-
-            <div class="project-results">
-                <p>Outcomes</p>
-                <ul>
-                    <li>Schema and query design supporting sub-second dashboard performance across 39,000+ records</li>
-                    <li>Recovery rates under 2% in every police division; 53.85% of thefts concentrated at outdoor/street and apartment locations</li>
-                    <li>Master table architecture enabled global filtering without precomputing every possible aggregation</li>
-                </ul>
-            </div>
-
-            <div class="fig-grid">
-                <div class="fig">
-                    <img src="temporal_trend_analysis.png" alt="Theft trend over time">
-                    <div class="fig-cap"><b>Fig. 4.</b> Ten-year trend: peak in 2018, sustained decline since.</div>
-                </div>
-                <div class="fig">
-                    <img src="geospatial_risk_map.png" alt="Geographic distribution of thefts">
-                    <div class="fig-cap"><b>Fig. 5.</b> Spatial concentration across Toronto neighbourhoods.</div>
-                </div>
-                <div class="fig">
-                    <img src="behavioral_risk_heatmap.png" alt="Weekly risk heatmap">
-                    <div class="fig-cap"><b>Fig. 6.</b> Day × time-of-day risk matrix.</div>
-                </div>
-                <div class="fig">
-                    <img src="top_targeted_brands.png" alt="Top targeted brands">
-                    <div class="fig-cap"><b>Fig. 7.</b> Most frequently targeted bike brands.</div>
-                </div>
-            </div>
-
-            <div class="fig">
-                <img src="Toronto_Bicycle_Thefts_Data_Architecture.jpg" alt="Pipeline architecture">
-                <div class="fig-cap"><b>Fig. 8.</b> Pipeline architecture: Kafka/EC2 ingestion, S3 data lake, RDS MySQL analytics layer, QuickSight visualization.</div>
-            </div>
-            <p class="project-relevance"><b>Relevance —</b> Public data only helps people if it can be explored by those who aren't data specialists; this project was about making that possible.</p>
-        </div>
-
-        <div class="project">
-            <div class="project-meta">Information Retrieval · Open Source</div>
-            <h3>Information Retrieval Reproductions</h3>
-            <div class="project-links">
-                <a href="https://github.com/castorini/anserini/pull/3563" target="_blank">Anserini PR</a><a href="https://github.com/castorini/pyserini/pull/2807" target="_blank">Pyserini PR</a>
-            </div>
-            <p class="project-description">Reproduced documented retrieval baselines and submitted reproduction logs to the open-source Anserini and Pyserini toolkits.</p>
-        </div>
-
-        <div class="project">
-            <div class="project-meta">Data Management &amp; HCI · Course Project</div>
-            <h3>BCMS: Human-Centered Airport Operations Database</h3>
-            <div class="project-links">
-                <a href="https://www.researchgate.net/publication/394541487_Human-Centered_Database_Design_for_Airport_Operations_A_Systems_Analysis_of_Baggage_and_Catering_Management">Technical Report</a><a href="Airport_Operations_Database_Design_Human_Centered_Systems_Analysis.pdf">Documentation</a>
-            </div>
-            <p class="project-description"><b>Challenge —</b> Airport operations with fragmented systems causing inefficiencies in baggage handling and catering services.</p>
-            <p class="project-description"><b>Approach —</b> Integrated relational database with 15+ entities, real-time tracking, and user-centered design for diverse stakeholders.</p>
-            <div class="fig">
-                <img src="airport.jpg" alt="BCMS database design">
-                <div class="fig-cap"><b>Fig. 9.</b> Entity relationship structure for baggage and catering management.</div>
-            </div>
-        </div>
-
-        <div class="project">
-            <div class="project-meta">Full-Stack · Team Course Project</div>
-            <h3>FlowCart: Supporting Female Entrepreneurs</h3>
-            <div class="project-links">
-                <a href="https://github.com/yh0416/Final-Project-5100">GitHub</a>
-            </div>
-            <p class="project-description"><b>Challenge —</b> Delivery platform for female-driven small businesses addressing operational challenges.</p>
-            <p class="project-description"><b>Approach —</b> JavaFX and MySQL with role-based interfaces and real-time tracking.</p>
         </div>
     </section>
 
